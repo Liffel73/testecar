@@ -1,0 +1,186 @@
+/*
+ * CORREÇÃO DEFINITIVA - BOTÕES DENTRO DA DIV
+ * Remover posicionamento fixo e manter botões no container
+ * Arquivo: motoristas-buttons-inside-div-fix.css
+ */
+
+/* ===== RESETAR POSICIONAMENTO FORÇADO ===== */
+
+body .car-drive-motoristas .form-actions,
+body .car-drive-motoristas .form-actions * {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    z-index: auto !important;
+}
+
+/* ===== CONTAINER DOS BOTÕES ===== */
+
+body .car-drive-motoristas .form-actions {
+    /* Layout normal dentro do formulário */
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 2rem 0 0 0 !important;
+    padding: 2rem 0 0 0 !important;
+    border-top: 1px solid #e9ecef !important;
+    text-align: right !important;
+    background: transparent !important;
+    
+    /* Garantir que está no fluxo normal do documento */
+    float: none !important;
+    clear: both !important;
+    
+    /* Resetar qualquer posicionamento */
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+}
+
+/* ===== BOTÕES NORMAIS DENTRO DA DIV ===== */
+
+body .car-drive-motoristas .form-actions .btn,
+body .car-drive-motoristas .form-actions button,
+body .car-drive-motoristas .form-actions a {
+    /* Posicionamento normal */
+    position: static !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    
+    /* Resetar transformações */
+    transform: none !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    
+    /* Espaçamento normal */
+    margin: 0 0 0 0.5rem !important;
+    padding: 0.75rem 2rem !important;
+    
+    /* Estilos visuais */
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    border: 2px solid transparent !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    min-height: 44px !important;
+    min-width: 100px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    
+    /* Resetar float e clear */
+    float: none !important;
+    clear: none !important;
+}
+
+/* ===== BOTÃO PRIMÁRIO ===== */
+
+body .car-drive-motoristas .btn-primary,
+body .car-drive-motoristas button[type="submit"] {
+    background: #007cba !important;
+    background-color: #007cba !important;
+    color: #fff !important;
+    border: 2px solid #007cba !important;
+    border-color: #007cba !important;
+}
+
+body .car-drive-motoristas .btn-primary:hover,
+body .car-drive-motoristas button[type="submit"]:hover {
+    background: #005a87 !important;
+    background-color: #005a87 !important;
+    border-color: #005a87 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    /* Hover apenas com pequena elevação, SEM transform que causa problemas */
+    box-shadow: 0 4px 15px rgba(0, 124, 186, 0.3) !important;
+}
+
+/* ===== BOTÃO SECUNDÁRIO ===== */
+
+body .car-drive-motoristas .btn-secondary,
+body .car-drive-motoristas a[href*="motoristas"] {
+    background: #6c757d !important;
+    background-color: #6c757d !important;
+    color: #fff !important;
+    border: 2px solid #6c757d !important;
+    border-color: #6c757d !important;
+}
+
+body .car-drive-motoristas .btn-secondary:hover,
+body .car-drive-motoristas a[href*="motoristas"]:hover {
+    background: #545b62 !important;
+    background-color: #545b62 !important;
+    border-color: #545b62 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    box-shadow: 0 3px 10px rgba(108, 117, 125, 0.2) !important;
+}
+
+/* ===== ESTADOS ESPECIAIS ===== */
+
+body .car-drive-motoristas .btn-primary:disabled,
+body .car-drive-motoristas button[type="submit"]:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    background: #007cba !important;
+    border-color: #007cba !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+body .car-drive-motoristas .btn:active,
+body .car-drive-motoristas button:active {
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/* ===== LAYOUT RESPONSIVO ===== */
+
+@media (max-width: 768px) {
+    body .car-drive-motoristas .form-actions {
+        text-align: center !important;
+        padding: 1.5rem 0 0 0 !important;
+    }
+    
+    body .car-drive-motoristas .form-actions .btn,
+    body .car-drive-motoristas .form-actions button,
+    body .car-drive-motoristas .form-actions a {
+        display: block !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0.5rem auto !important;
+    }
+}
+
+/* ===== GARANTIR QUE NÃO HÁ CONFLITOS ===== */
+
+body .car-drive-motoristas .form-actions::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+body .car-drive-motoristas .form-actions > * {
+    position: static !important;
+    float: none !important;
+}
+
+/* ===== OVERRIDE DE QUALQUER CSS EXTERNO ===== */
+
+body .car-drive-motoristas .form-actions {
+    position: static !important;
+    position: relative !important;
+}
+
+body .car-drive-motoristas .form-actions .btn {
+    position: static !important;
+    position: relative !important;
+}

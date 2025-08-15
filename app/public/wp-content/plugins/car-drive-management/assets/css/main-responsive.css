@@ -1,0 +1,425 @@
+/**
+ * Car Drive Management - CSS Responsivo Completo
+ */
+
+/* ===== MOBILE FIRST APPROACH ===== */
+
+/* Base Mobile Styles */
+@media screen and (max-width: 768px) {
+    /* Reset e Base */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+    
+    /* Ocultar admin bar */
+    #wpadminbar {
+        display: none !important;
+    }
+    
+    html {
+        margin-top: 0 !important;
+    }
+    
+    /* Layout Principal */
+    .car-drive-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        position: relative;
+    }
+    
+    /* Menu Mobile Toggle */
+    .mobile-menu-toggle {
+        display: block !important;
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        z-index: 1001 !important;
+        width: 48px !important;
+        height: 48px !important;
+        background: #007cba !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-size: 24px !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .mobile-menu-toggle:hover,
+    .mobile-menu-toggle:focus {
+        background: #005a87 !important;
+        transform: scale(1.05);
+    }
+    
+    .mobile-menu-toggle span {
+        display: block;
+        line-height: 1;
+    }
+    
+    /* Navegação Mobile */
+    .car-drive-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 280px !important;
+        max-width: 80% !important;
+        height: 100vh !important;
+        background: #f0f0f1 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s ease !important;
+        z-index: 1000 !important;
+        overflow-y: auto !important;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1) !important;
+    }
+    
+    .car-drive-nav.open {
+        transform: translateX(0) !important;
+    }
+    
+    /* Overlay */
+    body.menu-open::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Conteúdo Principal */
+    .car-drive-main {
+        margin-left: 0 !important;
+        margin-top: calc(70px + 1rem) !important;
+        padding: 1rem !important;
+        padding-top: 20px !important; /* Mobile: 20px */
+        width: 100% !important;
+    }
+    
+    /* Headers e Títulos */
+    .page-header {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        margin-bottom: 1.5rem !important;
+        text-align: center !important;
+    }
+    
+    .page-title {
+        font-size: 1.5rem !important;
+        margin: 0 !important;
+    }
+    
+    /* Botões */
+    .btn-new-item,
+    .btn-filter,
+    .btn-action {
+        width: 100% !important;
+        padding: 0.75rem 1rem !important;
+        font-size: 1rem !important;
+        text-align: center !important;
+    }
+    
+    /* Filtros */
+    .filters-container {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .filters-form {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .filters-row {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    
+    .filters-inputs {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    
+    .filter-group {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    
+    .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .filter-group input,
+    .filter-group select {
+        width: 100% !important;
+        padding: 0.75rem !important;
+        font-size: 16px !important; /* Evita zoom no iOS */
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    .filter-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+    
+    .filter-actions button,
+    .filter-actions a {
+        flex: 1;
+    }
+    
+    /* Cards */
+    .card {
+        border-radius: 8px !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        margin-bottom: 1.5rem !important;
+        background: white !important;
+    }
+    
+    /* Tabelas Responsivas */
+    .table-responsive {
+        margin: 0 !important; /* evitar recorte lateral azul */
+        padding: 0 !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+    }
+    
+    .table {
+        min-width: 640px !important; /* cabe melhor na viewport; continua scrollando se necessário */
+        font-size: 0.875rem !important;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.75rem 0.5rem !important;
+        white-space: nowrap !important;
+    }
+    
+    /* Indicador de scroll horizontal */
+    .table-responsive::after {
+        content: "→ Deslize para ver mais";
+        position: absolute;
+        bottom: -6px; /* evita sobrepor e cortar a última linha */
+        right: 1rem;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        pointer-events: none;
+        opacity: 1;
+        transition: opacity 0.3s;
+    }
+    
+    .table-responsive::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 3px;
+    }
+    
+    /* Dashboard Mobile */
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+    
+    .stat-card {
+        padding: 1.5rem !important;
+    }
+    
+    /* Formulários Mobile */
+    .form-group {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .form-group label {
+        display: block !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .form-control {
+        width: 100% !important;
+        padding: 0.75rem !important;
+        font-size: 16px !important;
+        border: 1px solid #ddd !important;
+        border-radius: 4px !important;
+    }
+    
+    /* Modais Mobile */
+    .modal {
+        padding: 1rem !important;
+    }
+    
+    .modal-content {
+        margin: 2rem auto !important;
+        width: 95% !important;
+        max-width: 500px !important;
+    }
+    
+    /* Mensagens e Alertas */
+    .alert {
+        margin: 1rem 0 !important;
+        padding: 1rem !important;
+        border-radius: 4px !important;
+    }
+    
+    /* Paginação Mobile */
+    .pagination {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+    
+    .pagination .page-link {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.875rem !important;
+    }
+}
+
+/* Tablet Styles */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .car-drive-nav {
+        width: 250px !important;
+    }
+    
+    .car-drive-main {
+        margin-left: 250px !important;
+        padding: 2rem !important;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .filters-inputs {
+        flex-wrap: wrap !important;
+    }
+    
+    .filter-group {
+        flex: 1 1 calc(50% - 0.5rem) !important;
+    }
+}
+
+/* Desktop Styles */
+@media screen and (min-width: 1025px) {
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+    
+    .car-drive-nav {
+        position: fixed !important;
+        transform: translateX(0) !important;
+        width: 280px !important;
+    }
+    
+    .car-drive-main {
+        margin-left: 0px !important;
+        margin-top: calc(70px + 1rem) !important;
+        padding: 1rem !important;
+        padding-top: 1rem !important; /* Desktop: 6rem */
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+/* Utilities */
+.hide-mobile {
+    @media (max-width: 768px) {
+        display: none !important;
+    }
+}
+
+.show-mobile {
+    @media (min-width: 769px) {
+        display: none !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .mobile-menu-toggle,
+    .car-drive-nav,
+    .filters-container,
+    .btn-new-item,
+    .actions {
+        display: none !important;
+    }
+    
+    .car-drive-main {
+        margin-left: 0 !important;
+    }
+}
+
+/* Fix para menu único */
+.mobile-menu-toggle:not(:first-of-type) {
+    display: none !important;
+}
+
+.menu-arrow,
+.mobile-arrow,
+.toggle-arrow {
+    display: none !important;
+}
+
+/* Garantir que apenas um menu toggle seja visível */
+body .mobile-menu-toggle {
+    position: fixed !important;
+    top: 1rem !important;
+    left: 1rem !important;
+    z-index: 1001 !important;
+    width: 48px !important;
+    height: 48px !important;
+    background: #007cba !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+    transition: all 0.3s ease !important;
+}
+
+body .mobile-menu-toggle span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Remover qualquer seta adicional */
+.mobile-menu-toggle::after,
+.mobile-menu-toggle::before {
+    display: none !important;
+}

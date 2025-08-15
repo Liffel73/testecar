@@ -1,0 +1,225 @@
+/*
+ * CORREÇÃO EMERGENCIAL - AÇÕES RÁPIDAS FIXADAS
+ * Remove posicionamento fixo/absoluto das ações rápidas
+ * Força posicionamento normal dentro da sidebar
+ */
+
+/* === RESETAR POSICIONAMENTO FORÇADO === */
+
+.car-drive-motoristas .quick-actions-card,
+.car-drive-motoristas .quick-actions-card *,
+.car-drive-motoristas .card-body,
+.car-drive-motoristas .quick-actions,
+.car-drive-motoristas .quick-actions * {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    translate: none !important;
+    z-index: auto !important;
+    float: none !important;
+    clear: none !important;
+}
+
+/* === CARD CONTAINER NORMAL === */
+
+.car-drive-motoristas .quick-actions-card {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 1.5rem 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* === CARD HEADER === */
+
+.car-drive-motoristas .quick-actions-card .card-header {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    background: #f8f9fa !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.car-drive-motoristas .quick-actions-card .card-header h3 {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #495057 !important;
+}
+
+/* === CARD BODY - FOCO PRINCIPAL === */
+
+.car-drive-motoristas .quick-actions-card .card-body {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background: white !important;
+    border-radius: 0 0 8px 8px !important;
+}
+
+/* === QUICK ACTIONS CONTAINER === */
+
+.car-drive-motoristas .quick-actions {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+}
+
+/* === BOTÕES DE AÇÃO === */
+
+.car-drive-motoristas .action-btn,
+.car-drive-motoristas .quick-actions .btn {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    background: #007cba !important;
+    color: white !important;
+    text-decoration: none !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+.car-drive-motoristas .action-btn:hover,
+.car-drive-motoristas .quick-actions .btn:hover {
+    background: #005a87 !important;
+    color: white !important;
+    text-decoration: none !important;
+    transform: none !important;
+    box-shadow: 0 2px 8px rgba(0, 124, 186, 0.3) !important;
+}
+
+/* === BOTÕES VERDES === */
+
+.car-drive-motoristas .quick-actions .btn-success {
+    background: #28a745 !important;
+    color: white !important;
+}
+
+.car-drive-motoristas .quick-actions .btn-success:hover {
+    background: #218838 !important;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+/* === BOTÕES DE CONTATO === */
+
+.car-drive-motoristas .quick-actions .btn-info {
+    background: #17a2b8 !important;
+    color: white !important;
+}
+
+.car-drive-motoristas .quick-actions .btn-info:hover {
+    background: #138496 !important;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.car-drive-motoristas .quick-actions .btn-secondary {
+    background: #6c757d !important;
+    color: white !important;
+}
+
+.car-drive-motoristas .quick-actions .btn-secondary:hover {
+    background: #545b62 !important;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+/* === COUNT BADGE === */
+
+.car-drive-motoristas .count-badge {
+    position: static !important;
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    min-width: 20px !important;
+    text-align: center !important;
+}
+
+/* === SEPARADOR === */
+
+.car-drive-motoristas .quick-actions hr {
+    position: static !important;
+    margin: 8px 0 !important;
+    border: none !important;
+    border-top: 1px solid #dee2e6 !important;
+    opacity: 0.5 !important;
+    width: 100% !important;
+}
+
+/* === SIDEBAR CONTAINER === */
+
+.car-drive-motoristas .content-col-4 {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+}
+
+/* === FORCE OVERRIDE DE QUALQUER CSS CONFLITANTE === */
+
+body .car-drive-motoristas .quick-actions-card,
+body .car-drive-motoristas .card-body,
+body .car-drive-motoristas .quick-actions {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    translate: none !important;
+}
+
+/* === RESET COMPLETO === */
+
+.car-drive-motoristas .quick-actions-card,
+.car-drive-motoristas .quick-actions-card .card-header,
+.car-drive-motoristas .quick-actions-card .card-body,
+.car-drive-motoristas .quick-actions,
+.car-drive-motoristas .action-btn,
+.car-drive-motoristas .quick-actions .btn {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    translate: none !important;
+    z-index: auto !important;
+    float: none !important;
+}

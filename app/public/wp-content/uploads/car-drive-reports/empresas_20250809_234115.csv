@@ -1,0 +1,4 @@
+﻿sep=;
+ID;"Razão Social";"Nome Fantasia";CNPJ;Telefone;E-mail;Cidade/UF;Status;"Criado em"
+1;"Transporte Exemplo Ltda";"Exemplo Express";"	12345678000195";"	(11) 1234-5678";contato@exemplo.com;"São Paulo / SP";Ativa;"01/08/2025 09:05"
+2;"Teste AJAX Ltda";"AJAX Test";"	98765432000123";"	(11) 9999-8888";vinimol_5@hotmail.com;"Jacareí / SP";Inativa;"01/08/2025 12:05"

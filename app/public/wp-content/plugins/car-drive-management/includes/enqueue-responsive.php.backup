@@ -1,0 +1,195 @@
+<?php
+/**
+ * Car Drive - Enqueue Corrigido
+ */
+
+if (!defined("ABSPATH")) {
+    exit;
+}
+
+function car_drive_enqueue_all_assets() {
+    // URLs e versão
+    $plugin_url = plugin_dir_url(dirname(__FILE__));
+    $version = defined("CAR_DRIVE_VERSION") ? CAR_DRIVE_VERSION : time();
+    
+    // CSS Principal
+    wp_enqueue_style(
+        "car-drive-main",
+        $plugin_url . "assets/css/main.css",
+        array(),
+        $version
+    );
+    
+    // CSS Responsivo
+    wp_enqueue_style(
+        "car-drive-responsive",
+        $plugin_url . "assets/css/main-responsive.css",
+        array("car-drive-main"),
+        $version
+    );
+    
+    // CSS de correção global para botões
+    wp_enqueue_style(
+        "car-drive-global-button-fix",
+        $plugin_url . "assets/css/global-button-fix.css",
+        array("car-drive-main"),
+        $version . ".1"
+    );
+    
+    // CSS do Header Moderno
+    wp_enqueue_style(
+        "car-drive-header-modern",
+        $plugin_url . "assets/css/header-modern.css",
+        array("car-drive-main", "car-drive-responsive"),
+        $version . ".header"
+    );
+    
+    /* DESABILITADO - Conflito com menu
+    // CSS de correção para menu mobile
+    wp_enqueue_style(
+        "car-drive-mobile-menu-simple",
+        $plugin_url . "assets/css/mobile-menu-simple.css",
+        array("car-drive-main", "car-drive-responsive"),
+        time() . ".simple"
+    );
+    */
+    
+    /* DESABILITADO - Conflito com header moderno
+    // CSS de correção para menu mobile v1
+    wp_enqueue_style(
+        "car-drive-mobile-menu-fix",
+        $plugin_url . "assets/css/mobile-menu-fix.css",
+        array("car-drive-main", "car-drive-responsive"),
+        time() . ".fix"
+    );
+    
+    // CSS de correção definitiva para menu mobile v2
+    wp_enqueue_style(
+        "car-drive-mobile-menu-fix-v2",
+        $plugin_url . "assets/css/mobile-menu-fix-v2.css",
+        array(),
+        time() . ".v2"
+    );
+    
+    // CSS de correção z-index para menu mobile
+    wp_enqueue_style(
+        "car-drive-mobile-menu-zindex-fix",
+        $plugin_url . "assets/css/mobile-menu-zindex-fix.css",
+        array(),
+        time() . ".zindex"
+    );
+    */
+    
+    // CSS de ajuste do espaço superior do menu mobile
+    wp_enqueue_style(
+        "car-drive-mobile-menu-top-fix",
+        $plugin_url . "assets/css/mobile-menu-top-fix.css",
+        array(),
+        time() . ".top"
+    );
+    
+    // CSS do Dashboard
+    if (strpos($_SERVER["REQUEST_URI"] ?? "", "dashboard") !== false) {
+        wp_enqueue_style(
+            "car-drive-dashboard",
+            $plugin_url . "assets/css/dashboard.css",
+            array("car-drive-main"),
+            $version
+        );
+    }
+    
+    // CSS de correção para botões de ação rápida
+    if (strpos($_SERVER["REQUEST_URI"] ?? "", "empresas/view") !== false || 
+        strpos($_SERVER["REQUEST_URI"] ?? "", "empresas/") !== false) {
+        // CSS final para view de empresas
+        wp_enqueue_style(
+            "car-drive-empresa-view-final",
+            $plugin_url . "assets/css/empresa-view-final.css",
+            array("car-drive-main", "car-drive-responsive"),
+            $version . ".2"
+        );
+        
+        // CSS único e final para quick actions
+        wp_enqueue_style(
+            "car-drive-quick-actions-centered-final",
+            $plugin_url . "assets/css/quick-actions-centered-final.css",
+            array("car-drive-main"),
+            time() . ".clean" // Forçar recarga com versão única
+        );
+    }
+    
+    // JavaScript Principal
+    wp_enqueue_script(
+        "car-drive-main",
+        $plugin_url . "assets/js/combined.min.js",
+        array("jquery"),
+        $version,
+        true
+    );
+    
+    // JavaScript de Fix Definitivo para Menu Mobile - ÚNICO SCRIPT MOBILE
+    /* DESABILITADO - Conflito com script de força
+    wp_enqueue_script(
+        "car-drive-mobile-menu-fix-v2",
+        $plugin_url . "assets/js/mobile-menu-fix-v2.js",
+        array("jquery"),
+        time() . ".v4.closefix", // Forçar nova versão para corrigir fechamento
+        true
+    );
+    */
+    
+    // JavaScript de Fix Z-Index para Menu Mobile
+    wp_enqueue_script(
+        "car-drive-mobile-zindex-fix",
+        $plugin_url . "assets/js/mobile-zindex-fix.js",
+        array(),
+        time() . ".zindex",
+        true
+    );
+    
+    // JavaScript do Header Moderno
+    wp_enqueue_script(
+        "car-drive-header-modern",
+        $plugin_url . "assets/js/header-modern.js",
+        array("jquery"),
+        $version . ".header",
+        true
+    );
+    
+    // Localização de scripts
+    wp_localize_script("car-drive-main", "carDriveAjax", array(
+        "ajax_url" => admin_url("admin-ajax.php"),
+        "nonce" => wp_create_nonce("car_drive_nonce"),
+        "user_id" => get_current_user_id(),
+        "plugin_url" => $plugin_url,
+        "version" => $version,
+        "debug" => WP_DEBUG,
+        "strings" => array(
+            "error" => __("Ocorreu um erro.", "car-drive"),
+            "success" => __("Operação realizada com sucesso.", "car-drive"),
+            "confirm_delete" => __("Tem certeza que deseja excluir?", "car-drive"),
+            "loading" => __("Carregando...", "car-drive")
+        )
+    ));
+    
+    // Definir ajaxurl globalmente (compatibilidade)
+    wp_add_inline_script("car-drive-main", "
+        if (typeof ajaxurl === 'undefined') {
+            var ajaxurl = '" . admin_url("admin-ajax.php") . "';
+        }
+    ", "before");
+    
+    /* DESABILITADO - Conflito com header moderno
+    // CSS inline crítico foi removido para evitar conflitos
+    */
+}
+
+// Remover enqueues antigos
+remove_action("wp_enqueue_scripts", "car_drive_enqueue_responsive_assets", 10);
+remove_action("wp_enqueue_scripts", "car_drive_enqueue_mobile_assets", 999);
+remove_action("admin_enqueue_scripts", "car_drive_enqueue_responsive_assets", 10);
+remove_action("admin_enqueue_scripts", "car_drive_enqueue_mobile_assets", 999);
+
+// Adicionar novo enqueue
+add_action("wp_enqueue_scripts", "car_drive_enqueue_all_assets", 20);
+add_action("admin_enqueue_scripts", "car_drive_enqueue_all_assets", 20);

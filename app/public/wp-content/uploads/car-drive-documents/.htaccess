@@ -1,0 +1,6 @@
+Options -Indexes
+Order deny,allow
+Deny from all
+<Files ~ "\.(pdf|doc|docx|jpg|jpeg|png|gif)$">
+Allow from all
+</Files>

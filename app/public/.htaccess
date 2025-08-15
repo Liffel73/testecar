@@ -1,0 +1,54 @@
+# Car Drive Management - WordPress Local
+# Arquivo .htaccess atualizado automaticamente para ambiente local
+# Data: <?php echo date('Y-m-d H:i:s'); ?>
+
+RewriteEngine On
+
+# Car Drive Management - Rewrite Rules (Local)
+# Base: car-drive (sem subdiretório no local)
+
+# Regras específicas para empresas
+RewriteRule ^car-drive/empresas/create/?$ index.php?car_drive_page=create_empresa [QSA,L]
+RewriteRule ^car-drive/empresas/edit/([0-9]+)/?$ index.php?car_drive_page=edit_empresa&empresa_id=$1 [QSA,L]
+RewriteRule ^car-drive/empresas/view/([0-9]+)/?$ index.php?car_drive_page=view_empresa&empresa_id=$1 [QSA,L]
+RewriteRule ^car-drive/empresas/?$ index.php?car_drive_page=list_empresas [QSA,L]
+
+# Regras gerais do sistema
+RewriteRule ^car-drive/dashboard/?$ index.php?car_drive_page=dashboard [QSA,L]
+RewriteRule ^car-drive/([^/]+)/([^/]+)/([^/]+)/?$ index.php?car_drive_page=$1&car_drive_action=$2&car_drive_id=$3 [QSA,L]
+RewriteRule ^car-drive/([^/]+)/([^/]+)/?$ index.php?car_drive_page=$1&car_drive_action=$2 [QSA,L]
+RewriteRule ^car-drive/([^/]+)/?$ index.php?car_drive_page=$1 [QSA,L]
+RewriteRule ^car-drive/?$ index.php?car_drive_page=dashboard [QSA,L]
+
+# Redirect root para Car Drive (opcional - descomente se desejar)
+# RewriteRule ^$ index.php?car_drive_page=dashboard [QSA,L]
+
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+# Car Drive - Instruções
+# =====================
+# 
+# URLs que funcionam no ambiente local:
+# - http://car-drive.local/car-drive/dashboard
+# - http://car-drive.local/car-drive/empresas
+# - http://car-drive.local/car-drive/empresas/create
+# - http://car-drive.local/car-drive/empresas/view/1
+# - http://car-drive.local/car-drive/empresas/edit/1
+#
+# Para ambiente de produção (subdiretório):
+# - Use fix-subdirectory.php para correção automática
+# - URLs serão: https://bevoltec.com/car-juliana/car-drive/...

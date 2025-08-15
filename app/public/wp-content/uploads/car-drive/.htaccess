@@ -1,0 +1,12 @@
+# Proteger arquivos do Car Drive
+Options -Indexes
+
+# Permitir apenas visualização de arquivos específicos
+<Files ~ '\.(pdf|jpg|jpeg|png)$'>
+    Allow from all
+</Files>
+
+# Bloquear acesso a arquivos PHP
+<Files ~ '\.php$'>
+    Deny from all
+</Files>

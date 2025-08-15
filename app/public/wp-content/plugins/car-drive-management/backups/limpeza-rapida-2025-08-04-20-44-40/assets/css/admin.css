@@ -1,0 +1,656 @@
+/* Car Drive Management System - Admin CSS */
+/* Version 2.0 - WordPress admin interface styling */
+
+/* Admin page styles */
+.car-drive-admin-page {
+    max-width: 1200px;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.car-drive-admin-page h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.car-drive-admin-page h2 {
+    color: #34495e;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* Admin cards */
+.admin-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 2px solid #007cba;
+    padding-bottom: 10px;
+}
+
+/* Status indicators */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.status-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #007cba;
+}
+
+.status-item h4 {
+    margin: 0 0 8px 0;
+    color: #2c3e50;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-item p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.status-success {
+    border-left-color: #28a745;
+    background: #d4edda;
+}
+
+.status-warning {
+    border-left-color: #ffc107;
+    background: #fff3cd;
+}
+
+.status-error {
+    border-left-color: #dc3545;
+    background: #f8d7da;
+}
+
+/* Log viewer */
+.log-viewer {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    max-height: 500px;
+    overflow-y: auto;
+    margin: 20px 0;
+}
+
+.log-viewer .log-entry {
+    margin-bottom: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.log-level {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-right: 10px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.level-debug {
+    background: #6c757d;
+    color: white;
+}
+
+.level-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.level-notice {
+    background: #007bff;
+    color: white;
+}
+
+.level-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.level-error {
+    background: #dc3545;
+    color: white;
+}
+
+.level-critical {
+    background: #6f42c1;
+    color: white;
+}
+
+/* Cache management */
+.cache-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.cache-stat {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.cache-stat:hover {
+    border-color: #007cba;
+    background: #e3f2fd;
+}
+
+.cache-stat .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #007cba;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.cache-stat .stat-label {
+    font-size: 14px;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Action buttons */
+.admin-actions {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.admin-actions h4 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+}
+
+.admin-actions .button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.admin-actions .button-primary {
+    background: #007cba;
+    border-color: #005a87;
+    box-shadow: 0 2px 5px rgba(0, 124, 186, 0.3);
+}
+
+.admin-actions .button-primary:hover {
+    background: #005a87;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 124, 186, 0.4);
+}
+
+.admin-actions .button-secondary {
+    background: #6c757d;
+    border-color: #545b62;
+    color: white;
+}
+
+.admin-actions .button-danger {
+    background: #dc3545;
+    border-color: #bd2130;
+    color: white;
+}
+
+/* Settings form */
+.car-drive-settings-form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.car-drive-settings-form .form-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.car-drive-settings-form .form-table th {
+    background: #f8f9fa;
+    color: #2c3e50;
+    font-weight: 600;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+    width: 200px;
+}
+
+.car-drive-settings-form .form-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+}
+
+.car-drive-settings-form .form-table tr:last-child th,
+.car-drive-settings-form .form-table tr:last-child td {
+    border-bottom: none;
+}
+
+.car-drive-settings-form input[type="text"],
+.car-drive-settings-form input[type="email"],
+.car-drive-settings-form input[type="number"],
+.car-drive-settings-form select,
+.car-drive-settings-form textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.car-drive-settings-form input:focus,
+.car-drive-settings-form select:focus,
+.car-drive-settings-form textarea:focus {
+    border-color: #007cba;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.1);
+}
+
+/* Notifications */
+.car-drive-admin-notice {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.car-drive-admin-notice .notice-icon {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.car-drive-admin-notice.notice-success {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+    color: #155724;
+}
+
+.car-drive-admin-notice.notice-error {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    color: #721c24;
+}
+
+.car-drive-admin-notice.notice-warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    color: #856404;
+}
+
+.car-drive-admin-notice.notice-info {
+    background: #d1ecf1;
+    border-left: 4px solid #17a2b8;
+    color: #0c5460;
+}
+
+/* Data tables */
+.car-drive-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin: 20px 0;
+}
+
+.car-drive-admin-table thead {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.car-drive-admin-table th {
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.car-drive-admin-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f3f4;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.car-drive-admin-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.car-drive-admin-table tbody tr:hover {
+    background: rgba(0, 124, 186, 0.05);
+}
+
+.car-drive-admin-table tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.car-drive-admin-table tbody tr:nth-child(even):hover {
+    background: rgba(0, 124, 186, 0.08);
+}
+
+/* Progress bars */
+.progress-bar-container {
+    width: 100%;
+    height: 20px;
+    background: #f1f3f4;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #007cba, #005a87);
+    transition: width 0.8s ease;
+    position: relative;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Tooltips */
+.admin-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+.admin-tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c3e50;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.admin-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: 117%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #2c3e50;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.admin-tooltip:hover::before,
+.admin-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* System requirements checker */
+.requirements-checker {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin: 20px 0;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.requirement-item:last-child {
+    border-bottom: none;
+}
+
+.requirement-status {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.requirement-status.passed {
+    background: #28a745;
+}
+
+.requirement-status.failed {
+    background: #dc3545;
+}
+
+.requirement-status.warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.requirement-info {
+    flex: 1;
+}
+
+.requirement-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.requirement-description {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.requirement-value {
+    font-family: monospace;
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* Dashboard widget styling */
+.car-drive-widget {
+    padding: 20px;
+}
+
+.car-drive-widget h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 2px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    border-color: #007cba;
+    background: #e3f2fd;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 24px;
+    color: #007cba;
+    margin-bottom: 5px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .status-grid,
+    .cache-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .car-drive-settings-form .form-table,
+    .car-drive-settings-form .form-table tbody,
+    .car-drive-settings-form .form-table tr {
+        display: block;
+    }
+    
+    .car-drive-settings-form .form-table th,
+    .car-drive-settings-form .form-table td {
+        display: block;
+        width: auto;
+        padding: 10px 0;
+        border: none;
+    }
+    
+    .car-drive-settings-form .form-table th {
+        background: none;
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+    
+    .car-drive-admin-table {
+        font-size: 12px;
+    }
+    
+    .car-drive-admin-table th,
+    .car-drive-admin-table td {
+        padding: 10px 15px;
+    }
+}
+
+/* Accessibility improvements */
+.car-drive-admin-page button:focus,
+.car-drive-admin-page input:focus,
+.car-drive-admin-page select:focus,
+.car-drive-admin-page textarea:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .admin-card,
+    .car-drive-admin-table,
+    .requirements-checker {
+        border-width: 2px;
+        border-color: #000;
+    }
+    
+    .status-item,
+    .cache-stat,
+    .stat-item {
+        border-width: 2px;
+        border-color: #000;
+    }
+}
+
+/* Print styles */
+@media print {
+    .admin-actions,
+    .button,
+    .admin-tooltip::before,
+    .admin-tooltip::after {
+        display: none !important;
+    }
+    
+    .admin-card,
+    .car-drive-admin-table,
+    .requirements-checker {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .car-drive-admin-page {
+        margin: 0;
+        padding: 0;
+    }
+}

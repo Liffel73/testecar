@@ -1,0 +1,371 @@
+/*
+ * CORREÇÃO DO FORMULÁRIO DE MOTORISTAS
+ * Para ficar igual ao formulário de empresas
+ * Arquivo: motoristas-form-fix.css
+ */
+
+/* === RESETAR ESTILOS ESPECÍFICOS QUE PODEM ESTAR CONFLITANDO === */
+
+.car-drive-motoristas .content-card {
+    background: #fff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.car-drive-motoristas .card-body {
+    padding: 2rem !important;
+}
+
+/* === HARMONIZAR ESTILOS DOS FORMULÁRIOS === */
+
+.car-drive-motoristas .car-drive-form {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.car-drive-motoristas .form-section {
+    margin-bottom: 2rem !important;
+    padding-bottom: 1.5rem !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.car-drive-motoristas .form-section:last-of-type {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+}
+
+.car-drive-motoristas .form-section h3 {
+    color: #495057 !important;
+    font-size: 1.2rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 2px solid #007cba !important;
+    font-weight: 600 !important;
+}
+
+/* === FORM ROWS E GROUPS === */
+
+.car-drive-motoristas .form-row {
+    display: flex !important;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    flex-wrap: wrap !important;
+}
+
+.car-drive-motoristas .form-group {
+    flex: 1 !important;
+    min-width: 200px !important;
+    margin-bottom: 1rem !important;
+}
+
+.car-drive-motoristas .form-group label {
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: 600 !important;
+    color: #495057 !important;
+    font-size: 0.95rem !important;
+}
+
+.car-drive-motoristas .form-group input,
+.car-drive-motoristas .form-group select,
+.car-drive-motoristas .form-group textarea {
+    width: 100% !important;
+    padding: 0.75rem 1rem !important;
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px !important;
+    font-size: 0.95rem !important;
+    transition: all 0.3s ease !important;
+    background: #fff !important;
+    color: #495057 !important;
+    box-sizing: border-box !important;
+}
+
+.car-drive-motoristas .form-group input:focus,
+.car-drive-motoristas .form-group select:focus,
+.car-drive-motoristas .form-group textarea:focus {
+    outline: none !important;
+    border-color: #007cba !important;
+    box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.1) !important;
+}
+
+.car-drive-motoristas .form-group input.is-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+}
+
+/* === INPUT GROUP PARA CEP === */
+
+.car-drive-motoristas .input-group {
+    display: flex !important;
+    position: relative !important;
+}
+
+.car-drive-motoristas .input-group input {
+    flex: 1 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.car-drive-motoristas .input-group-text {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.75rem 1rem !important;
+    background: #f8f9fa !important;
+    border: 2px solid #e9ecef !important;
+    border-left: none !important;
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.car-drive-motoristas .cep-loading {
+    color: #007cba !important;
+}
+
+/* === FORM TEXT === */
+
+.car-drive-motoristas .form-text {
+    font-size: 0.85rem !important;
+    color: #6c757d !important;
+    margin-top: 0.25rem !important;
+    display: block !important;
+}
+
+/* === INVALID FEEDBACK === */
+
+.car-drive-motoristas .invalid-feedback,
+.car-drive-motoristas .form-error {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 0.25rem !important;
+    font-size: 0.85rem !important;
+    color: #dc3545 !important;
+}
+
+/* === FORM ACTIONS === */
+
+.car-drive-motoristas .form-actions {
+    padding-top: 2rem !important;
+    border-top: 1px solid #e9ecef !important;
+    text-align: right !important;
+    margin-top: 2rem !important;
+}
+
+.car-drive-motoristas .form-actions .btn {
+    margin-left: 0.5rem !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border: 2px solid transparent !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    font-size: 0.95rem !important;
+}
+
+.car-drive-motoristas .btn-primary {
+    background: #007cba !important;
+    color: #fff !important;
+    border-color: #007cba !important;
+}
+
+.car-drive-motoristas .btn-primary:hover {
+    background: #005a87 !important;
+    border-color: #005a87 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 15px rgba(0, 124, 186, 0.3) !important;
+}
+
+.car-drive-motoristas .btn-primary:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.car-drive-motoristas .btn-secondary {
+    background: #6c757d !important;
+    color: #fff !important;
+    border-color: #6c757d !important;
+}
+
+.car-drive-motoristas .btn-secondary:hover {
+    background: #545b62 !important;
+    border-color: #545b62 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+/* === PAGE HEADER HARMONIZAÇÃO === */
+
+.car-drive-motoristas .page-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 2rem !important;
+    padding-bottom: 1rem !important;
+    border-bottom: 1px solid #e9ecef !important;
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+}
+
+.car-drive-motoristas .page-header h1 {
+    color: #1a252f !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+.car-drive-motoristas .page-actions {
+    display: flex !important;
+    gap: 0.5rem !important;
+}
+
+.car-drive-motoristas .page-actions .btn {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.9rem !important;
+}
+
+/* === STATUS MESSAGES === */
+
+.car-drive-motoristas .status-message {
+    margin: 1rem 0 !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    font-weight: 500 !important;
+    border: 1px solid transparent !important;
+}
+
+.car-drive-motoristas .alert-success {
+    background: #d4edda !important;
+    color: #155724 !important;
+    border-color: #c3e6cb !important;
+}
+
+.car-drive-motoristas .alert-danger {
+    background: #f8d7da !important;
+    color: #721c24 !important;
+    border-color: #f5c6cb !important;
+}
+
+/* === RESPONSIVIDADE === */
+
+@media (max-width: 768px) {
+    .car-drive-motoristas .form-row {
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+    
+    .car-drive-motoristas .form-group {
+        min-width: auto !important;
+    }
+    
+    .car-drive-motoristas .page-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: center !important;
+    }
+    
+    .car-drive-motoristas .page-actions {
+        justify-content: center !important;
+    }
+    
+    .car-drive-motoristas .form-actions {
+        text-align: center !important;
+    }
+    
+    .car-drive-motoristas .card-body {
+        padding: 1rem !important;
+    }
+}
+
+/* === LOADING STATES === */
+
+.car-drive-motoristas .spinner-border {
+    width: 1rem !important;
+    height: 1rem !important;
+    border-width: 0.1em !important;
+}
+
+.car-drive-motoristas .spinner-border-sm {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    border-width: 0.1em !important;
+}
+
+/* === CORREÇÕES ESPECÍFICAS PARA CONFLITOS === */
+
+.car-drive-motoristas .form-control {
+    display: block !important;
+    width: 100% !important;
+    font-family: inherit !important;
+    line-height: 1.5 !important;
+}
+
+.car-drive-motoristas .form-control:disabled,
+.car-drive-motoristas .form-control[readonly] {
+    background-color: #f8f9fa !important;
+    opacity: 1 !important;
+}
+
+/* === GARANTIR QUE OS ESTILOS SEJAM APLICADOS === */
+
+.car-drive-motoristas * {
+    box-sizing: border-box !important;
+}
+
+/* === CORREÇÃO DE Z-INDEX PARA EVITAR SOBREPOSIÇÕES === */
+
+.car-drive-motoristas .content-card {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.car-drive-motoristas .form-section {
+    position: relative !important;
+    z-index: 11 !important;
+}
+
+/* === ÍCONES NO HEADER === */
+
+.car-drive-motoristas .icon-arrow-left::before {
+    content: "←" !important;
+    margin-right: 0.25rem !important;
+}
+
+.car-drive-motoristas .icon-save::before {
+    content: "💾" !important;
+    margin-right: 0.25rem !important;
+}
+
+/* === CONSISTENCY CHECK === */
+
+.car-drive-motoristas .car-drive-form .form-section h3 {
+    border-bottom: 2px solid #007cba !important;
+    color: #495057 !important;
+}
+
+.car-drive-motoristas .car-drive-form input[type="text"],
+.car-drive-motoristas .car-drive-form input[type="email"], 
+.car-drive-motoristas .car-drive-form input[type="date"],
+.car-drive-motoristas .car-drive-form select {
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.car-drive-motoristas .car-drive-form input:focus,
+.car-drive-motoristas .car-drive-form select:focus {
+    border-color: #007cba !important;
+    box-shadow: 0 0 0 3px rgba(0, 124, 186, 0.1) !important;
+}

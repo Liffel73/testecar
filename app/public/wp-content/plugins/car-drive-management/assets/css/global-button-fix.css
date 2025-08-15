@@ -1,0 +1,50 @@
+/* Car Drive - Correção Global de Botões Fixos */
+
+/* Remover position fixed de TODOS os botões */
+.btn,
+a.btn,
+button.btn,
+.quick-actions .btn,
+.quick-actions a,
+.quick-actions button {
+    position: relative !important;
+    position: static !important;
+    float: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+}
+
+/* Específico para botões de criação */
+a[href$="/create"],
+a[href*="NOVO"],
+.btn-success {
+    position: relative !important;
+    display: block !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Garantir que containers não tenham overflow hidden */
+.card,
+.card-body,
+.quick-actions,
+.content-col-4,
+.content-col-8 {
+    overflow: visible !important;
+}
+
+/* Z-index corrections */
+.car-drive-view-wrapper {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Mobile specific */
+@media (max-width: 768px) {
+    .quick-actions .btn {
+        width: 100% !important;
+        margin-bottom: 0.5rem !important;
+    }
+}

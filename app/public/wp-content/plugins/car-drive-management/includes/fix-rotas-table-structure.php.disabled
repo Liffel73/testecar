@@ -1,0 +1,149 @@
+<?php
+/**
+ * CORREÇÃO DA ESTRUTURA DA TABELA DE ROTAS
+ * 
+ * Este arquivo corrige a discrepância entre a estrutura da tabela
+ * e o que o template está esperando
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Registrar handler AJAX corrigido para save_rota
+add_action('wp_ajax_car_drive_save_rota_fixed', 'car_drive_save_rota_fixed_handler');
+
+function car_drive_save_rota_fixed_handler() {
+    // Verificar permissões
+    if (!current_user_can('manage_options') && !current_user_can('edit_posts')) {
+        wp_send_json_error('Sem permissão para esta ação');
+    }
+    
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'car_drive_rotas';
+    
+    // Verificar estrutura da tabela
+    $columns = $wpdb->get_results("DESCRIBE $table_name");
+    $column_names = array_column($columns, 'Field');
+    
+    // Validar dados obrigatórios
+    $errors = array();
+    
+    $origem = sanitize_textarea_field($_POST['origem'] ?? '');
+    $destino = sanitize_textarea_field($_POST['destino'] ?? '');
+    $data_hora = sanitize_text_field($_POST['data_hora'] ?? '');
+    $valor = floatval($_POST['valor'] ?? 0);
+    
+    if (empty($origem)) $errors['origem'] = 'Origem é obrigatória';
+    if (empty($destino)) $errors['destino'] = 'Destino é obrigatório';
+    if (empty($data_hora)) $errors['data_hora'] = 'Data e horário são obrigatórios';
+    if ($valor <= 0) $errors['valor'] = 'Valor deve ser maior que zero';
+    
+    if (!empty($errors)) {
+        wp_send_json_error(array('errors' => $errors));
+    }
+    
+    // Preparar dados baseado na estrutura da tabela
+    $data = array();
+    
+    // Campos obrigatórios que sempre devem existir
+    $data['origem'] = $origem;
+    $data['destino'] = $destino;
+    $data['data_hora'] = $data_hora;
+    
+    // Mapear valor para o campo correto
+    if (in_array('valor', $column_names)) {
+        $data['valor'] = $valor;
+    } elseif (in_array('preco', $column_names)) {
+        $data['preco'] = $valor;
+    }
+    
+    // Mapear outros campos opcionais
+    $motorista_id = intval($_POST['motorista_id'] ?? 0);
+    if ($motorista_id > 0) {
+        $data['motorista_id'] = $motorista_id;
+    }
+    
+    // Status
+    if (in_array('status', $column_names)) {
+        $status = sanitize_text_field($_POST['status'] ?? 'pendente');
+        // Mapear status para o enum correto se necessário
+        $status_mapping = [
+            'pendente' => 'agendada',
+            'concluida' => 'concluida',
+            'cancelada' => 'cancelada'
+        ];
+        $data['status'] = $status_mapping[$status] ?? $status;
+    }
+    
+    // Observações
+    if (in_array('observacoes', $column_names)) {
+        $data['observacoes'] = sanitize_textarea_field($_POST['observacoes'] ?? '');
+    }
+    
+    // Empresa ID - pegar do usuário atual ou padrão
+    if (in_array('empresa_id', $column_names)) {
+        $data['empresa_id'] = 1; // Usar empresa padrão por enquanto
+    }
+    
+    // Nome da rota
+    if (in_array('nome', $column_names)) {
+        $data['nome'] = substr($origem . ' → ' . $destino, 0, 255);
+    }
+    
+    // Ativo
+    if (in_array('ativo', $column_names)) {
+        $data['ativo'] = 1;
+    }
+    
+    // Timestamps
+    if (in_array('updated_at', $column_names)) {
+        $data['updated_at'] = current_time('mysql');
+    }
+    
+    $id = intval($_POST['id'] ?? 0);
+    
+    try {
+        if ($id > 0) {
+            // Atualizar rota existente
+            $result = $wpdb->update($table_name, $data, array('id' => $id));
+            $message = 'Rota atualizada com sucesso!';
+        } else {
+            // Criar nova rota
+            if (in_array('created_at', $column_names)) {
+                $data['created_at'] = current_time('mysql');
+            }
+            
+            $result = $wpdb->insert($table_name, $data);
+            $id = $wpdb->insert_id;
+            $message = 'Rota criada com sucesso!';
+        }
+        
+        if ($result === false) {
+            wp_send_json_error('Erro ao salvar rota: ' . $wpdb->last_error);
+        }
+        
+        wp_send_json_success(array(
+            'message' => $message,
+            'id' => $id,
+            'redirect' => home_url('/car-drive/rotas')
+        ));
+        
+    } catch (Exception $e) {
+        wp_send_json_error('Erro no sistema: ' . $e->getMessage());
+    }
+}
+
+// Substituir o handler original pelo corrigido
+add_action('init', function() {
+    // Remover handler antigo se existir
+    remove_action('wp_ajax_car_drive_save_rota', 'car_drive_save_rota_corrected');
+    
+    // Adicionar novo handler
+    add_action('wp_ajax_car_drive_save_rota', 'car_drive_save_rota_fixed_handler');
+}, 999);
+
+// Log da correção
+if (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('Car Drive: Fix rotas table structure carregado');
+}

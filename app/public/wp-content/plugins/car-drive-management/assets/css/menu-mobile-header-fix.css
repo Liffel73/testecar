@@ -1,0 +1,168 @@
+/* Car Drive - Fix Definitivo Menu Mobile Header */
+
+/* Garantir que o menu mobile seja visível quando aberto */
+.header-mobile-menu {
+    display: block !important;
+    position: fixed !important;
+    top: 70px !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #2c3e50 !important;
+    z-index: 99999 !important;
+    transform: translateY(-120%) !important;
+    transition: transform 0.3s ease !important;
+    max-height: calc(100vh - 70px) !important;
+    overflow-y: auto !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.header-mobile-menu.show {
+    transform: translateY(0) !important;
+}
+
+/* Garantir que o conteúdo seja visível */
+.header-mobile-menu * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Menu de navegação mobile */
+.header-mobile-menu .header-nav {
+    display: block !important;
+    padding: 1rem !important;
+}
+
+.header-mobile-menu .header-menu {
+    display: block !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.header-mobile-menu .header-menu li {
+    display: block !important;
+    margin: 0.5rem 0 !important;
+}
+
+.header-mobile-menu .header-menu a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.75rem 1rem !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    gap: 0.75rem !important;
+}
+
+.header-mobile-menu .header-menu a:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: translateX(5px) !important;
+}
+
+.header-mobile-menu .header-menu a.active {
+    background: rgba(0, 124, 186, 0.3) !important;
+    border-left: 3px solid #007cba !important;
+}
+
+/* Ícones e labels */
+.header-mobile-menu .menu-icon {
+    font-size: 1.25rem !important;
+    min-width: 30px !important;
+}
+
+.header-mobile-menu .menu-label {
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+}
+
+/* Área do usuário mobile */
+.header-user-mobile {
+    padding: 1rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    margin-top: 1rem !important;
+}
+
+.header-user-mobile .header-user-info {
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+}
+
+.header-user-mobile .header-user-name {
+    color: white !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+}
+
+.header-user-mobile .header-user-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+}
+
+.header-user-mobile .header-user-actions a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    padding: 0.75rem !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+}
+
+.header-user-mobile .header-user-actions a:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Botão toggle */
+@media (max-width: 768px) {
+    .header-mobile-toggle {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        background: transparent !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 8px !important;
+        color: white !important;
+        font-size: 1.5rem !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+    }
+    
+    .header-mobile-toggle:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    
+    .header-mobile-toggle.active {
+        background: rgba(255, 255, 255, 0.2) !important;
+        transform: rotate(90deg) !important;
+    }
+}
+
+/* Overlay de fundo */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99998;
+}
+
+.mobile-menu-overlay.show {
+    display: block;
+}
+
+/* Remover debug */
+.header-mobile-menu {
+    border: none !important;
+}

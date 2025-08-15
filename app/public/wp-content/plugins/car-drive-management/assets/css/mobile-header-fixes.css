@@ -1,0 +1,171 @@
+/**
+ * Car Drive - Correções Específicas Menu Mobile Header
+ * Data: 02/08/2025
+ * 
+ * Este arquivo contém apenas as correções específicas para:
+ * 1. Remover header-user duplicado no mobile
+ * 2. Centralizar ícone do hambúrguer
+ */
+
+/* ========================================
+   CORREÇÃO 1: Remover header-user no mobile
+   ======================================== */
+@media (max-width: 768px) {
+    .car-drive-header .header-user {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        position: absolute !important;
+        left: -9999px !important;
+    }
+}
+
+/* ========================================
+   CORREÇÃO 2: Centralizar ícone hambúrguer
+   ======================================== */
+.car-drive-header .header-mobile-toggle {
+    /* Centralização com flexbox */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    /* Dimensões fixas para garantir quadrado perfeito */
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    
+    /* Reset de margens e padding */
+    margin: 0 !important;
+    padding: 0 !important;
+    
+    /* Garantir que seja visível apenas no mobile */
+    display: none !important;
+}
+
+/* Mostrar botão apenas no mobile */
+@media (max-width: 768px) {
+    .car-drive-header .header-mobile-toggle {
+        display: flex !important;
+    }
+}
+
+/* Estilo do ícone dentro do botão */
+.car-drive-header .header-mobile-toggle .toggle-icon {
+    /* Centralização do ícone */
+    display: inline-block !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+    
+    /* Tamanho do ícone */
+    font-size: 24px !important;
+    
+    /* Garantir que o ícone não quebre */
+    white-space: nowrap !important;
+    
+    /* CORREÇÃO: Esconder o conteúdo original */
+    font-size: 0 !important;
+}
+
+/* Mostrar apenas via ::before */
+.car-drive-header .header-mobile-toggle .toggle-icon::before {
+    content: "☰" !important;
+    font-size: 24px !important;
+    display: inline-block !important;
+    line-height: 1 !important;
+}
+
+/* ========================================
+   CORREÇÕES ADICIONAIS
+   ======================================== */
+
+/* Garantir que o header tenha altura consistente no mobile */
+@media (max-width: 768px) {
+    .car-drive-header {
+        min-height: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* Ajustar espaçamento do logo no mobile */
+@media (max-width: 768px) {
+    .car-drive-header .header-brand {
+        flex: 1 !important;
+        margin-right: 10px !important;
+    }
+}
+
+/* Prevenir overflow horizontal no mobile */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden !important;
+    }
+    
+    .car-drive-header {
+        overflow: visible !important;
+    }
+}
+
+/* Estado hover/active do botão mobile */
+@media (max-width: 768px) {
+    .car-drive-header .header-mobile-toggle:hover,
+    .car-drive-header .header-mobile-toggle:active {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        transform: scale(0.95) !important;
+    }
+}
+
+/* Animação suave para o ícone - REMOVIDA */
+/* Não queremos que o ícone gire ou mude */
+.car-drive-header .header-mobile-toggle .toggle-icon {
+    transition: none !important;
+    transform: none !important;
+}
+
+.car-drive-header .header-mobile-toggle[aria-expanded="true"] .toggle-icon {
+    transform: none !important;
+}
+
+/* SOLUÇÃO PARA ÍCONE DUPLICADO */
+/* Esconder qualquer texto/conteúdo dentro do span */
+.header-mobile-toggle span,
+.header-mobile-toggle .toggle-icon {
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* Mostrar apenas um ícone via ::before */
+.header-mobile-toggle .toggle-icon::before {
+    content: "☰" !important;
+    font-size: 24px !important;
+    color: white !important;
+    display: inline-block !important;
+    line-height: 1 !important;
+}
+
+/* Garantir que não haja conteúdo after */
+.header-mobile-toggle .toggle-icon::after {
+    content: "" !important;
+    display: none !important;
+}
+
+/* ========================================
+   DEBUG: Bordas para visualização
+   (Remover após confirmação)
+   ======================================== */
+/*
+.car-drive-header {
+    border: 2px solid red !important;
+}
+
+.car-drive-header .header-mobile-toggle {
+    border: 2px solid yellow !important;
+}
+
+.car-drive-header .header-user {
+    border: 2px solid blue !important;
+}
+*/

@@ -1,0 +1,155 @@
+[2025-08-04 20:52:36][notice]Start restoring themes.
+[2025-08-04 20:52:36][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:36][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip succeeded.
+[2025-08-04 20:52:36][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_themes.zip index:0
+[2025-08-04 20:52:37][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_themes.zip index:0 finished.
+[2025-08-04 20:52:37][notice]End restore themes.
+[2025-08-04 20:52:38][notice]Start restoring plugin.
+[2025-08-04 20:52:38][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:38][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip succeeded.
+[2025-08-04 20:52:38][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_plugin.zip index:0
+[2025-08-04 20:52:39][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_plugin.zip index:0 finished.
+[2025-08-04 20:52:39][notice]End restore plugin.
+[2025-08-04 20:52:40][notice]Start restoring wp-content.
+[2025-08-04 20:52:40][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:40][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip succeeded.
+[2025-08-04 20:52:40][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_content.zip index:0
+[2025-08-04 20:52:40][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_content.zip index:0 finished.
+[2025-08-04 20:52:40][notice]End restore wp-content.
+[2025-08-04 20:52:41][notice]Start restoring upload.
+[2025-08-04 20:52:41][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:41][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip succeeded.
+[2025-08-04 20:52:41][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_uploads.zip index:0
+[2025-08-04 20:52:41][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_uploads.zip index:0 finished.
+[2025-08-04 20:52:41][notice]End restore upload.
+[2025-08-04 20:52:42][notice]Start restoring wp-core.
+[2025-08-04 20:52:42][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:42][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip succeeded.
+[2025-08-04 20:52:42][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_core.zip
+[2025-08-04 20:52:48][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_core.zip succeeded.
+[2025-08-04 20:52:48][notice]End restore wp-core.
+[2025-08-04 20:52:51][notice]Start restoring databases.
+[2025-08-04 20:52:51][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip
+[2025-08-04 20:52:51][notice]Extracting file:car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_all.zip finished.
+[2025-08-04 20:52:51][notice]Extracting file:D:\wplocal\localsites\car-drive\app\public/wp-content\wpvividbackups\car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_db.zip
+[2025-08-04 20:52:51][notice]Extracting file:D:\wplocal\localsites\car-drive\app\public/wp-content\wpvividbackups\car-drive.local_wpvivid-e1aac8fde0a0b_2025-08-04-12-03_backup_db.zip finished.
+[2025-08-04 20:52:51][notice]End restore databases.
+[2025-08-04 20:52:52][notice]Start restoring databases.
+[2025-08-04 20:52:52][notice]Start restoring sql file offset:0
+[2025-08-04 20:52:52][notice]The test to drop table succeeds.
+[2025-08-04 20:52:52][notice]Drop table if exist tmp7bd2d1_car_drive_profiles
+[2025-08-04 20:52:52][notice]Creating table tmp7bd2d1_car_drive_profiles
+[2025-08-04 20:52:52][notice]Drop table if exist tmp7bd2d1_car_drive_manutencoes
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_manutencoes
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_orcamento_items
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_orcamento_items
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_paradas
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_paradas
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_links
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_links
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_term_relationships
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_term_relationships
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_passageiros
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_passageiros
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_commentmeta
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_commentmeta
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_postmeta
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_postmeta
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_term_taxonomy
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_term_taxonomy
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_termmeta
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_termmeta
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_terms
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_terms
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_usermeta
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_usermeta
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_motorista_veiculo
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_motorista_veiculo
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_rota_passageiro
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_rota_passageiro
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_security_log
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_security_log
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_users
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_users
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_empresas
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_empresas
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_user_profiles
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_user_profiles
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_posts
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_posts
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_car_drive_orcamentos
+[2025-08-04 20:52:53][notice]Creating table tmp7bd2d1_car_drive_orcamentos
+[2025-08-04 20:52:53][notice]Drop table if exist tmp7bd2d1_comments
+[2025-08-04 20:52:54][notice]Creating table tmp7bd2d1_comments
+[2025-08-04 20:52:54][notice]Drop table if exist tmp7bd2d1_car_drive_motoristas
+[2025-08-04 20:52:54][notice]Creating table tmp7bd2d1_car_drive_motoristas
+[2025-08-04 20:52:54][notice]Drop table if exist tmp7bd2d1_car_drive_veiculos
+[2025-08-04 20:52:54][notice]Creating table tmp7bd2d1_car_drive_veiculos
+[2025-08-04 20:52:54][notice]Drop table if exist tmp7bd2d1_car_drive_rotas
+[2025-08-04 20:52:54][notice]Creating table tmp7bd2d1_car_drive_rotas
+[2025-08-04 20:52:54][notice]Drop table if exist tmp7bd2d1_options
+[2025-08-04 20:52:54][notice]Creating table tmp7bd2d1_options
+[2025-08-04 20:52:54][notice]Start replacing table tmp7bd2d1_options offset:0
+[2025-08-04 20:52:54][notice]
+[2025-08-04 20:52:54][notice]
+[2025-08-04 20:52:54][notice]UPDATE tmp7bd2d1_options SET option_value="http://car-drive.local" WHERE option_name="siteurl";
+[2025-08-04 20:52:54][notice]update query len:95
+[2025-08-04 20:52:54][notice]UPDATE tmp7bd2d1_options SET option_value="http://car-drive.local" WHERE option_name="home";
+[2025-08-04 20:52:54][notice]update query len:92
+[2025-08-04 20:52:54][notice]Restore db success
+[2025-08-04 20:52:54][notice]End restore databases.
+[2025-08-04 20:52:55][notice]Restore db success,now start rename temp table name prefix to new site prefix.
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_empresas
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_manutencoes
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_motorista_veiculo
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_motoristas
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_orcamento_items
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_orcamentos
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_paradas
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_passageiros
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_profiles
+[2025-08-04 20:52:55][notice]DROP TABLE IF EXISTS wp_car_drive_rota_passageiro
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_car_drive_rotas
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_car_drive_security_log
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_car_drive_user_profiles
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_car_drive_veiculos
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_commentmeta
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_comments
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_links
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_options
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_postmeta
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_posts
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_term_relationships
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_term_taxonomy
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_termmeta
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_terms
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_usermeta
+[2025-08-04 20:52:56][notice]DROP TABLE IF EXISTS wp_users
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_empresas TO wp_car_drive_empresas
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_manutencoes TO wp_car_drive_manutencoes
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_motorista_veiculo TO wp_car_drive_motorista_veiculo
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_motoristas TO wp_car_drive_motoristas
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_orcamento_items TO wp_car_drive_orcamento_items
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_orcamentos TO wp_car_drive_orcamentos
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_paradas TO wp_car_drive_paradas
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_passageiros TO wp_car_drive_passageiros
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_profiles TO wp_car_drive_profiles
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_rota_passageiro TO wp_car_drive_rota_passageiro
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_rotas TO wp_car_drive_rotas
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_security_log TO wp_car_drive_security_log
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_user_profiles TO wp_car_drive_user_profiles
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_car_drive_veiculos TO wp_car_drive_veiculos
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_commentmeta TO wp_commentmeta
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_comments TO wp_comments
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_links TO wp_links
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_options TO wp_options
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_postmeta TO wp_postmeta
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_posts TO wp_posts
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_term_relationships TO wp_term_relationships
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_term_taxonomy TO wp_term_taxonomy
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_termmeta TO wp_termmeta
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_terms TO wp_terms
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_usermeta TO wp_usermeta
+[2025-08-04 20:52:56][notice]RENAME TABLE tmp7bd2d1_users TO wp_users
+[2025-08-04 20:52:56][notice]Replacing table prefix succeeded.
+[2025-08-04 20:52:56][notice]Deleting temp files.

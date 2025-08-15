@@ -1,0 +1,214 @@
+/* Car Drive - Quick Actions Card Styles - CLEAN VERSION */
+
+/* RESET - Remove todos os estilos conflitantes */
+.car-drive-empresas .quick-actions-card,
+.car-drive-empresas .quick-actions-card *,
+.car-drive-empresas .quick-actions,
+.car-drive-empresas .quick-actions * {
+    all: unset;
+    display: revert;
+    box-sizing: border-box;
+}
+
+/* Quick Actions Card */
+.car-drive-empresas .quick-actions-card {
+    background: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    overflow: visible !important;
+    display: block !important;
+    margin-bottom: 20px !important;
+}
+
+.car-drive-empresas .quick-actions-card .card-header {
+    background-color: #f8f9fa !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #e9ecef !important;
+    text-align: center !important;
+    display: block !important;
+}
+
+.car-drive-empresas .quick-actions-card .card-header h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    text-align: center !important;
+    display: block !important;
+}
+
+.car-drive-empresas .quick-actions-card .card-body {
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    overflow: visible !important;
+    background: white !important;
+}
+
+/* Quick Actions Container */
+.car-drive-empresas .quick-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* Quick Actions Buttons - RESET COMPLETO */
+.car-drive-empresas .quick-actions .btn,
+.car-drive-empresas .quick-actions a.btn {
+    /* Reset absoluto */
+    position: static !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    float: none !important;
+    transform: none !important;
+    
+    /* Layout */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    box-sizing: border-box !important;
+    
+    /* Visual */
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    overflow: visible !important;
+    transition: all 0.2s ease !important;
+}
+
+.car-drive-empresas .quick-actions .btn i {
+    margin-right: 8px !important;
+    font-size: 16px !important;
+    display: inline-block !important;
+}
+
+/* Primary Buttons with Badges */
+.car-drive-empresas .quick-actions .btn-primary,
+.car-drive-empresas .quick-actions .action-btn {
+    background-color: #007bff !important;
+    color: white !important;
+    padding-right: 60px !important;
+}
+
+.car-drive-empresas .quick-actions .btn-primary:hover,
+.car-drive-empresas .quick-actions .action-btn:hover {
+    background-color: #0056b3 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0,123,255,0.2) !important;
+}
+
+/* Success Buttons */
+.car-drive-empresas .quick-actions .btn-success {
+    background-color: #28a745 !important;
+    color: white !important;
+    justify-content: center !important;
+}
+
+.car-drive-empresas .quick-actions .btn-success:hover {
+    background-color: #218838 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(40,167,69,0.2) !important;
+}
+
+/* Count Badge - Posicionamento absoluto dentro do botão relativo */
+.car-drive-empresas .quick-actions .count-badge {
+    position: absolute !important;
+    right: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background-color: rgba(255,255,255,0.2) !important;
+    color: white !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    min-width: 24px !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Divider */
+.car-drive-empresas .quick-actions hr {
+    height: 1px !important;
+    background-color: #e9ecef !important;
+    margin: 16px auto !important;
+    border: none !important;
+    width: 80% !important;
+    display: block !important;
+}
+
+/* Forçar posição relativa em TODOS os botões */
+body .car-drive-empresas .quick-actions a,
+body .car-drive-empresas .quick-actions button,
+body .car-drive-empresas a[href*="/motoristas/create"],
+body .car-drive-empresas a[href*="/veiculos/create"],
+body .car-drive-empresas a[href*="/motoristas"],
+body .car-drive-empresas a[href*="/veiculos"],
+body .car-drive-empresas a[href*="/rotas"],
+body .car-drive-empresas a[href*="/orcamentos"] {
+    position: static !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .car-drive-empresas .quick-actions {
+        max-width: 100% !important;
+    }
+    
+    .car-drive-empresas .quick-actions .btn {
+        font-size: 13px !important;
+        padding: 10px 14px !important;
+    }
+    
+    .car-drive-empresas .quick-actions .btn-primary,
+    .car-drive-empresas .quick-actions .action-btn {
+        padding-right: 50px !important;
+    }
+    
+    .car-drive-empresas .quick-actions .count-badge {
+        right: 12px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* Icons fallback if Font Awesome not loaded */
+.icon-user::before { content: "👤 "; }
+.icon-car::before { content: "🚗 "; }
+.icon-route::before { content: "📍 "; }
+.icon-document::before { content: "📄 "; }
+.icon-plus::before { content: "➕ "; }
+
+/* OVERRIDE FINAL - Garante que nada sobreponha estes estilos */
+html body #wpwrap .car-drive-view-wrapper .car-drive-empresas .content-col-4 .quick-actions-card .quick-actions .btn {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    margin: 0 !important;
+}

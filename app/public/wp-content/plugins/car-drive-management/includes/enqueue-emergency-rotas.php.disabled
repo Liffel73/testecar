@@ -1,0 +1,72 @@
+<?php
+/**
+ * ENQUEUE EMERGENCY FIX - Para resolver problemas de rotas
+ */
+if (!defined("ABSPATH")) exit;
+
+// Remover enqueues antigos problemáticos
+add_action("init", function() {
+    remove_action("wp_enqueue_scripts", "car_drive_enqueue_all_assets", 20);
+    remove_action("wp_enqueue_scripts", "car_drive_enqueue_rotas_assets");
+}, 1);
+
+// Enqueue de emergência para rotas
+add_action("wp_enqueue_scripts", "car_drive_emergency_enqueue_rotas", 999);
+
+function car_drive_emergency_enqueue_rotas() {
+    $plugin_url = plugin_dir_url(dirname(__FILE__));
+    $version = time(); // Cache bust
+    
+    // Garantir jQuery
+    wp_enqueue_script("jquery");
+    
+    // CSS mínimo necessário
+    if (file_exists(dirname(__FILE__) . "/assets/css/main.css")) {
+        wp_enqueue_style("car-drive-main-emergency", $plugin_url . "assets/css/main.css", [], $version);
+    }
+    
+    // JavaScript de emergência para rotas (versão final)
+    wp_enqueue_script(
+        "car-drive-rotas-emergency-final",
+        $plugin_url . "assets/js/rotas-emergency-fix-final.js",
+        ["jquery"],
+        $version,
+        true
+    );
+    
+    // Remover script antigo se existir
+    wp_dequeue_script("car-drive-rotas-emergency");
+    
+    // Arquivos que estavam causando 404
+    wp_enqueue_script(
+        "car-drive-fix-double-icon-emergency",
+        $plugin_url . "assets/js/fix-double-icon.js",
+        ["jquery"],
+        $version,
+        true
+    );
+    
+    wp_enqueue_script(
+        "car-drive-debug-menu-emergency",
+        $plugin_url . "assets/js/debug-menu-mobile-header.js",
+        ["jquery"],
+        $version,
+        true
+    );
+    
+    // Localização AJAX
+    wp_localize_script("car-drive-rotas-emergency-final", "carDriveAjax", [
+        "ajax_url" => admin_url("admin-ajax.php"),
+        "nonce" => wp_create_nonce("car_drive_nonce"),
+        "user_id" => get_current_user_id(),
+        "debug" => WP_DEBUG
+    ]);
+    
+    // CSS inline para rotas
+    wp_add_inline_style("car-drive-main-emergency", "
+        .car-drive-rotas .form-section { margin-bottom: 2rem; }
+        .endereco-group { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; }
+        @media (max-width: 768px) { .endereco-group { grid-template-columns: 1fr; } }
+        .status-message { margin: 1rem 0; padding: 0.75rem; border-radius: 0.375rem; }
+    ");
+}

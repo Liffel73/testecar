@@ -1,0 +1,1 @@
+/* Service Worker será copiado do artifact */

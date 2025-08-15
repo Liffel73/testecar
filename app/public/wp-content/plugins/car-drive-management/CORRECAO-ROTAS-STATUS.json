@@ -1,0 +1,17 @@
+{
+    "correcao_aplicada": "2025-08-05 23:17:37",
+    "versao_correcao": "1.0",
+    "problemas_corrigidos": [
+        "handlers_duplicados",
+        "mime_types_incorretos",
+        "template_action_incorreto",
+        "anti_duplicacao_frontend",
+        "cache_limpo"
+    ],
+    "proximos_passos": [
+        "Testar cria\u00e7\u00e3o de nova rota",
+        "Testar edi\u00e7\u00e3o de rota existente",
+        "Testar mudan\u00e7a de status",
+        "Verificar se n\u00e3o h\u00e1 mais duplica\u00e7\u00e3o"
+    ]
+}

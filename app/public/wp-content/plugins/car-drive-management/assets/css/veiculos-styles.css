@@ -1,0 +1,512 @@
+/* 
+ * Estilos para o módulo de VEÍCULOS - baseado no módulo de Empresas/Motoristas
+ * Arquivo: veiculos-styles.css
+ */
+
+/* === ESTILOS REUTILIZADOS DOS MÓDULOS ANTERIORES === */
+
+/* Status badges específicos para veículos */
+.status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+    min-width: 80px;
+}
+
+.status-ativo {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-manutencao {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.status-inativo {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Botões de ação */
+.btn-sm {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin: 0 2px;
+    text-decoration: none;
+    display: inline-block;
+    min-width: 28px;
+    height: 28px;
+    line-height: 18px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.btn-info { 
+    background: #17a2b8; 
+    color: white; 
+}
+
+.btn-warning { 
+    background: #ffc107; 
+    color: #212529; 
+}
+
+.btn-danger { 
+    background: #dc3545; 
+    color: white; 
+}
+
+.btn-success { 
+    background: #28a745; 
+    color: white; 
+}
+
+.btn-sm:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-sm:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Layout específico para visualização de veículo */
+.car-drive-veiculos .content-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.car-drive-veiculos .content-col-8 {
+    flex: 0 0 66.666667%;
+}
+
+.car-drive-veiculos .content-col-4 {
+    flex: 0 0 33.333333%;
+}
+
+/* Status header */
+.car-drive-veiculos .status-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.car-drive-veiculos .status-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Quick stats específico para veículos */
+.car-drive-veiculos .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.car-drive-veiculos .quick-stats .stat-item {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.car-drive-veiculos .quick-stats .stat-item h3 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.car-drive-veiculos .quick-stats .stat-item p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Info grid */
+.car-drive-veiculos .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.car-drive-veiculos .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.car-drive-veiculos .info-item label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.car-drive-veiculos .info-item span {
+    color: #212529;
+}
+
+/* Badges específicos para veículos */
+.car-drive-veiculos .badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.car-drive-veiculos .badge-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.car-drive-veiculos .badge-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.car-drive-veiculos .badge-warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+/* Ações rápidas específicas para veículos */
+.car-drive-veiculos .quick-actions-card .quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.car-drive-veiculos .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #007cba;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.car-drive-veiculos .action-btn:hover {
+    background: #005a87;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 124, 186, 0.3);
+}
+
+.car-drive-veiculos .count-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Estilos para documentos vencidos/vencendo */
+.car-drive-veiculos .text-danger {
+    color: #dc3545 !important;
+}
+
+.car-drive-veiculos .text-warning {
+    color: #fd7e14 !important;
+}
+
+.car-drive-veiculos .text-success {
+    color: #28a745 !important;
+}
+
+/* Documentação específica para veículos */
+.car-drive-veiculos .doc-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+/* Informações do sistema */
+.car-drive-veiculos .system-info .info-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f8f9fa;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.car-drive-veiculos .system-info .info-item:last-child {
+    border-bottom: none;
+}
+
+/* Mensagens de status */
+.car-drive-veiculos .status-message {
+    margin: 1rem 0 !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 0.375rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    animation: slideDown 0.3s ease !important;
+    z-index: 1000 !important;
+    position: relative !important;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade específica para veículos */
+@media (max-width: 992px) {
+    .car-drive-veiculos .content-row {
+        flex-direction: column;
+    }
+    
+    .car-drive-veiculos .content-col-4,
+    .car-drive-veiculos .content-col-8 {
+        flex: none;
+    }
+    
+    .car-drive-veiculos .quick-stats {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    
+    .car-drive-veiculos .status-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    
+    .car-drive-veiculos .status-actions {
+        justify-content: center;
+    }
+    
+    .car-drive-veiculos .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .car-drive-veiculos .quick-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .car-drive-veiculos .action-btn {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .car-drive-veiculos .stat-item h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Correções de contraste para tabelas */
+.car-drive-veiculos .table tbody td {
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
+}
+
+.car-drive-veiculos .table thead th {
+    color: #1a252f !important;
+    font-weight: 600 !important;
+    background-color: #f8f9fa !important;
+}
+
+.car-drive-veiculos .page-content h1, 
+.car-drive-veiculos .page-content h2, 
+.car-drive-veiculos .page-content h3 {
+    color: #1a252f !important;
+}
+
+/* Estilos específicos para formulários de veículos */
+.car-drive-veiculos .form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.car-drive-veiculos .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.car-drive-veiculos .form-section h3 {
+    color: #495057;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #007cba;
+}
+
+.car-drive-veiculos .form-actions {
+    padding-top: 2rem;
+    border-top: 1px solid #e9ecef;
+    text-align: right;
+}
+
+.car-drive-veiculos .form-actions .btn {
+    margin-left: 0.5rem;
+}
+
+/* Status específico para diferentes tipos de combustível */
+.car-drive-veiculos .combustivel-eletrico {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.car-drive-veiculos .combustivel-hibrido {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.car-drive-veiculos .combustivel-diesel {
+    color: #6c757d;
+    font-weight: bold;
+}
+
+/* Destaque para placa */
+.car-drive-veiculos .placa-destaque {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    background: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+/* Capacidade de passageiros com ícone */
+.car-drive-veiculos .capacidade-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.car-drive-veiculos .capacidade-info::before {
+    content: "👥";
+    font-size: 1.2rem;
+}
+
+/* Status de manutenção com ícone de ferramenta */
+.car-drive-veiculos .status-manutencao::before {
+    content: "🔧 ";
+}
+
+/* Status ativo com ícone de check */
+.car-drive-veiculos .status-ativo::before {
+    content: "✅ ";
+}
+
+/* Status inativo com ícone de X */
+.car-drive-veiculos .status-inativo::before {
+    content: "❌ ";
+}
+
+/* Botões específicos para veículos */
+.car-drive-veiculos .btn-manutencao {
+    background: #ffc107;
+    color: #212529;
+    border: 1px solid #ffc107;
+}
+
+.car-drive-veiculos .btn-manutencao:hover {
+    background: #e0a800;
+    border-color: #d39e00;
+}
+
+.car-drive-veiculos .btn-ativar {
+    background: #28a745;
+    color: white;
+    border: 1px solid #28a745;
+}
+
+.car-drive-veiculos .btn-ativar:hover {
+    background: #218838;
+    border-color: #1e7e34;
+}
+
+/* Ícones */
+.icon-arrow-left::before { content: "←"; }
+.icon-edit::before { content: "✏️"; }
+.icon-save::before { content: "💾"; }
+.icon-toggle::before { content: "🔄"; }
+.icon-route::before { content: "🗺️"; }
+.icon-driver::before { content: "👨‍💼"; }
+.icon-tool::before { content: "🔧"; }
+.icon-plus::before { content: "➕"; }
+
+/* Específico para placa no formato brasileiro */
+.car-drive-veiculos .placa-brasil {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Highlight para documentos próximos do vencimento */
+.car-drive-veiculos .doc-warning {
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+}
+
+.car-drive-veiculos .doc-vencendo {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.car-drive-veiculos .doc-vencido {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Garantir que os ícones apareçam */
+.car-drive-veiculos .btn-sm::before {
+    content: none !important;
+}
+
+/* Animação para novos itens */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.car-drive-veiculos .fade-in-up {
+    animation: fadeInUp 0.3s ease;
+}

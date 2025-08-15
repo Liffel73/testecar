@@ -1,0 +1,452 @@
+<?php
+/**
+ * Car Drive - Scanner e Cleaner FUNCIONAIS
+ * Versão completa que realmente escaneia e limpa arquivos
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Scanner de arquivos funcional
+ */
+class CarDriveFileScanner {
+    
+    private $plugin_path;
+    private $patterns;
+    
+    public function __construct($plugin_path) {
+        $this->plugin_path = rtrim($plugin_path, '/') . '/';
+        $this->patterns = $this->getCleanupPatterns();
+    }
+    
+    /**
+     * Executar scan completo
+     */
+    public function scan() {
+        try {
+            $results = array(
+                'temp_files' => array(),
+                'docs_files' => array(),
+                'asset_files' => array(),
+                'directories' => array(),
+                'total_items' => 0,
+                'total_size' => 0,
+                'total_size_formatted' => '0 B'
+            );
+            
+            // Escanear por categoria
+            foreach ($this->patterns as $category => $patterns) {
+                foreach ($patterns as $pattern) {
+                    $files = $this->findFiles($pattern);
+                    foreach ($files as $file) {
+                        $size = $this->getFileSize($file);
+                        $results[$category][] = array(
+                            'path' => $file,
+                            'size' => $size,
+                            'size_formatted' => $this->formatBytes($size)
+                        );
+                        $results['total_size'] += $size;
+                    }
+                }
+            }
+            
+            // Calcular totais
+            $results['total_items'] = array_sum(array_map('count', [
+                $results['temp_files'],
+                $results['docs_files'], 
+                $results['asset_files'],
+                $results['directories']
+            ]));
+            
+            $results['total_size_formatted'] = $this->formatBytes($results['total_size']);
+            
+            // Debug log
+            error_log('CarDriveFileScanner: Scan concluído - ' . $results['total_items'] . ' itens encontrados');
+            
+            return $results;
+            
+        } catch (Exception $e) {
+            error_log('CarDriveFileScanner: Erro no scan - ' . $e->getMessage());
+            throw new Exception('Erro no scanner: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Padrões de arquivos para limpeza
+     */
+    private function getCleanupPatterns() {
+        return array(
+            'temp_files' => array(
+                '*.bat',
+                '*.ps1',
+                'fix-*.php',
+                'teste-*.php',
+                'debug-*.php',
+                'emergency-*.php',
+                'temp-*.php',
+                'diagnostico-*.php',
+                'correcao-*.php',
+                'aplicar-*.php',
+                'limpar-*.php',
+                'verificar-*.php',
+                'analisar-*.php',
+                'system-*.php',
+                'auto-*.php',
+                'cleanup-*.php',
+                'implementar-*.php',
+                'force-*.php',
+                'mobile-menu-*.php',
+                'quick-fix-*.php',
+                'status-*.php',
+                'update-*.php'
+            ),
+            'docs_files' => array(
+                'ACAO-*.md',
+                'ACAO-*.txt',
+                'ALTERACOES-*.md',
+                'BUTTON-*.md',
+                'CENTRALIZACAO-*.txt',
+                'CHECKLIST-*.md',
+                'CONSOLE-*.md',
+                'CORRECAO-*.md',
+                'CORRECOES-*.md',
+                'CSS-*.md',
+                'EXECUTE-*.md',
+                'FILTROS-*.md',
+                'FIX-*.md',
+                'IMPLEMENTACAO-*.md',
+                'IMPORTANTE-*.txt',
+                'INSTRUCOES-*.md',
+                'LEIA-*.txt',
+                'LOOP-*.md',
+                'MENU-*.md',
+                'MOBILE-*.md',
+                'PRONTO*.md',
+                'QUICK-*.md',
+                'README-*.md',
+                'README2.md',
+                'RESULTADO-*.txt',
+                'RESUMO-*.md',
+                'SOLUCAO-*.md',
+                'STATUS-*.md',
+                'STATUS-*.txt',
+                'TESTE-*.md',
+                'VALIDACOES-*.md',
+                'VERSION-*.md',
+                'checklist.md'
+            ),
+            'asset_files' => array(
+                'assets/css/admin-responsive.css',
+                'assets/css/car-drive-components.css',
+                'assets/css/car-drive-mobile.css',
+                'assets/css/color-fixes.css',
+                'assets/css/config.css',
+                'assets/css/filters-empresas.css',
+                'assets/css/fix-*.css',
+                'assets/css/force-*.css',
+                'assets/css/forms.css',
+                'assets/css/layout-*.css',
+                'assets/css/menu-*.css',
+                'assets/css/minimal-*.css',
+                'assets/css/mobile-*.css',
+                'assets/css/page-*.css',
+                'assets/css/quick-actions-*.css',
+                'assets/css/remove-*.css',
+                'assets/css/table-*.css',
+                'assets/css/upload-*.css',
+                'assets/css/visual-*.css',
+                'assets/css/*.disabled',
+                'assets/js/analytics.js',
+                'assets/js/debug-*.js',
+                'assets/js/fix-*.js',
+                'assets/js/force-*.js',
+                'assets/js/main-crud.js',
+                'assets/js/maps.js',
+                'assets/js/menu-*.js',
+                'assets/js/mobile-*.js',
+                'assets/js/service-worker.js',
+                'assets/js/test-*.js',
+                'assets/js/upload-*.js'
+            ),
+            'directories' => array(
+                '_OLD_FILES',
+                'cleanup',
+                'logs'
+            )
+        );
+    }
+    
+    /**
+     * Encontrar arquivos baseado em padrão
+     */
+    private function findFiles($pattern) {
+        $files = array();
+        
+        try {
+            // Se é um diretório específico
+            if (strpos($pattern, '/') === false && !strpos($pattern, '*')) {
+                $dir_path = $this->plugin_path . $pattern;
+                if (is_dir($dir_path)) {
+                    $files[] = $pattern;
+                }
+                return $files;
+            }
+            
+            // Usar glob para padrões com wildcards
+            $full_pattern = $this->plugin_path . $pattern;
+            $matches = glob($full_pattern);
+            
+            if ($matches) {
+                foreach ($matches as $match) {
+                    $relative_path = str_replace($this->plugin_path, '', $match);
+                    $files[] = $relative_path;
+                }
+            }
+            
+        } catch (Exception $e) {
+            error_log('CarDriveFileScanner: Erro ao procurar arquivos para padrão ' . $pattern . ': ' . $e->getMessage());
+        }
+        
+        return $files;
+    }
+    
+    /**
+     * Obter tamanho do arquivo ou diretório
+     */
+    private function getFileSize($file) {
+        $full_path = $this->plugin_path . $file;
+        
+        try {
+            if (is_dir($full_path)) {
+                return $this->getDirSize($full_path);
+            } elseif (file_exists($full_path)) {
+                return filesize($full_path);
+            }
+        } catch (Exception $e) {
+            error_log('CarDriveFileScanner: Erro ao obter tamanho de ' . $file . ': ' . $e->getMessage());
+        }
+        
+        return 0;
+    }
+    
+    /**
+     * Calcular tamanho de diretório recursivamente
+     */
+    private function getDirSize($dir) {
+        $size = 0;
+        
+        try {
+            if (!is_dir($dir)) {
+                return 0;
+            }
+            
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS)
+            );
+            
+            foreach ($iterator as $file) {
+                if ($file->isFile()) {
+                    $size += $file->getSize();
+                }
+            }
+            
+        } catch (Exception $e) {
+            error_log('CarDriveFileScanner: Erro ao calcular tamanho do diretório ' . $dir . ': ' . $e->getMessage());
+            
+            // Fallback usando scandir
+            try {
+                $files = scandir($dir);
+                foreach ($files as $file) {
+                    if ($file === '.' || $file === '..') continue;
+                    
+                    $path = $dir . '/' . $file;
+                    if (is_file($path)) {
+                        $size += filesize($path);
+                    } elseif (is_dir($path)) {
+                        $size += $this->getDirSize($path);
+                    }
+                }
+            } catch (Exception $e2) {
+                error_log('CarDriveFileScanner: Fallback também falhou para ' . $dir . ': ' . $e2->getMessage());
+            }
+        }
+        
+        return $size;
+    }
+    
+    /**
+     * Formatar bytes em formato legível
+     */
+    private function formatBytes($bytes) {
+        if ($bytes == 0) return '0 B';
+        
+        $units = array('B', 'KB', 'MB', 'GB');
+        
+        for ($i = 0; $bytes > 1024 && $i < count($units) - 1; $i++) {
+            $bytes /= 1024;
+        }
+        
+        return round($bytes, 2) . ' ' . $units[$i];
+    }
+}
+
+/**
+ * Limpador de arquivos funcional
+ */
+class CarDriveFileCleaner {
+    
+    private $plugin_path;
+    private $backup_path;
+    
+    public function __construct($plugin_path) {
+        $this->plugin_path = rtrim($plugin_path, '/') . '/';
+    }
+    
+    /**
+     * Executar limpeza completa
+     */
+    public function execute() {
+        try {
+            // Criar backup primeiro
+            $this->createBackup();
+            
+            // Executar scan para obter lista de arquivos
+            $scanner = new CarDriveFileScanner($this->plugin_path);
+            $scan_results = $scanner->scan();
+            
+            $results = array(
+                'items_removed' => 0,
+                'size_freed' => 0,
+                'backup_path' => basename($this->backup_path),
+                'size_freed_formatted' => '0 B',
+                'log' => array()
+            );
+            
+            // Remover arquivos por categoria
+            $categories = ['temp_files', 'docs_files', 'asset_files', 'directories'];
+            
+            foreach ($categories as $category) {
+                if (isset($scan_results[$category])) {
+                    foreach ($scan_results[$category] as $item) {
+                        if ($this->removeItem($item['path'])) {
+                            $results['items_removed']++;
+                            $results['size_freed'] += $item['size'];
+                            $results['log'][] = "✅ Removido: {$item['path']} ({$item['size_formatted']})";
+                        } else {
+                            $results['log'][] = "❌ Falha ao remover: {$item['path']}";
+                        }
+                    }
+                }
+            }
+            
+            $results['size_freed_formatted'] = $this->formatBytes($results['size_freed']);
+            
+            // Log final
+            error_log('CarDriveFileCleaner: Limpeza concluída - ' . $results['items_removed'] . ' itens removidos');
+            
+            return $results;
+            
+        } catch (Exception $e) {
+            error_log('CarDriveFileCleaner: Erro na limpeza - ' . $e->getMessage());
+            throw new Exception('Erro na limpeza: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Criar backup do plugin
+     */
+    private function createBackup() {
+        $backup_name = 'car-drive-backup-widget-' . date('Y-m-d-H-i-s');
+        $this->backup_path = dirname($this->plugin_path) . '/' . $backup_name;
+        
+        try {
+            $this->copyDirectory($this->plugin_path, $this->backup_path);
+            error_log('CarDriveFileCleaner: Backup criado em ' . $this->backup_path);
+        } catch (Exception $e) {
+            error_log('CarDriveFileCleaner: Erro ao criar backup - ' . $e->getMessage());
+            throw new Exception('Erro ao criar backup: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Remover item (arquivo ou diretório)
+     */
+    private function removeItem($path) {
+        $full_path = $this->plugin_path . $path;
+        
+        try {
+            if (is_dir($full_path)) {
+                return $this->removeDirectory($full_path);
+            } elseif (file_exists($full_path)) {
+                return unlink($full_path);
+            }
+        } catch (Exception $e) {
+            error_log('CarDriveFileCleaner: Erro ao remover ' . $path . ': ' . $e->getMessage());
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Remover diretório recursivamente
+     */
+    private function removeDirectory($dir) {
+        if (!is_dir($dir)) return false;
+        
+        try {
+            $files = array_diff(scandir($dir), array('.', '..'));
+            foreach ($files as $file) {
+                $path = $dir . '/' . $file;
+                is_dir($path) ? $this->removeDirectory($path) : unlink($path);
+            }
+            return rmdir($dir);
+        } catch (Exception $e) {
+            error_log('CarDriveFileCleaner: Erro ao remover diretório ' . $dir . ': ' . $e->getMessage());
+            return false;
+        }
+    }
+    
+    /**
+     * Copiar diretório recursivamente
+     */
+    private function copyDirectory($src, $dst) {
+        if (!is_dir($dst)) {
+            mkdir($dst, 0755, true);
+        }
+        
+        $files = scandir($src);
+        foreach ($files as $file) {
+            if ($file === '.' || $file === '..') continue;
+            
+            $src_path = $src . '/' . $file;
+            $dst_path = $dst . '/' . $file;
+            
+            if (is_dir($src_path)) {
+                $this->copyDirectory($src_path, $dst_path);
+            } else {
+                copy($src_path, $dst_path);
+            }
+        }
+    }
+    
+    /**
+     * Formatar bytes
+     */
+    private function formatBytes($bytes) {
+        if ($bytes == 0) return '0 B';
+        
+        $units = array('B', 'KB', 'MB', 'GB');
+        
+        for ($i = 0; $bytes > 1024 && $i < count($units) - 1; $i++) {
+            $bytes /= 1024;
+        }
+        
+        return round($bytes, 2) . ' ' . $units[$i];
+    }
+}
+
+// Log de carregamento
+error_log('CarDriveFileScanner e CarDriveFileCleaner: Classes funcionais carregadas');
+?>

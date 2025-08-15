@@ -1,0 +1,3 @@
+﻿sep=;
+ID;Nome;CPF;CNH;Categoria;Empresa;Telefone;E-mail;Status;"Criado em"
+1;"João da Silva";"	12345678901";"	123456789";B;"Exemplo Express";"	(11) 99999-9999";joao@exemplo.com;Ativo;"01/08/2025 09:05"
